@@ -32,8 +32,10 @@ export class GestorRecepcionBolsin {
     private fechaYHoraActual!: Date;
 
     constructor(
-        @Inject(BOLSIN_REPOSITORY) private readonly bolsinRepository: BolsinRepository,
-        @Inject(SESION_REPOSITORY) private readonly sesionRepository: SesionRepository
+        @Inject(BOLSIN_REPOSITORY)
+        private readonly bolsinRepository: BolsinRepository,
+        @Inject(SESION_REPOSITORY)
+        private readonly sesionRepository: SesionRepository
     ) {}
 
     // Busca la sesión activa y los bolsines disponibles para iniciar la recepción.
@@ -102,10 +104,7 @@ export class GestorRecepcionBolsin {
      */
     public async registrarRecepcionBolsin() {
         this.fechaYHoraActual = this.tomarFechaYHoraActual();
-        this.bolsinSeleccionado.recibir(
-                    this.fechaYHoraActual,
-                    this.empleado
-                );
+        this.bolsinSeleccionado.recibir(this.fechaYHoraActual, this.empleado);
         let mensaje = "";
         switch (this.opcion){
             case 1:

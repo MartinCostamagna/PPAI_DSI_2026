@@ -11,7 +11,7 @@ export class CambioEstadoBolsinMapper {
             EstadoBolsinMapper.toDomain(orm.estadoActual),
             EmpleadoMapper.toDomain(orm.empleado),
             orm.fechaYHoraInicio,
-            orm.fechaYHoraFin ?? undefined // sosActual() compara contra undefined
+            orm.fechaYHoraFin ?? undefined
         );
         CambioEstadoBolsinMapper.ids.set(cambio, orm.id);
         return cambio;
